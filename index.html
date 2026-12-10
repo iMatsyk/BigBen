@@ -99,6 +99,24 @@ h2{font-size:clamp(34px,5vw,58px)}
 .chime-hint:hover{border-color:rgba(255,255,255,.5);background:rgba(18,18,17,.6)}
 .chime-hint i{width:8px;height:8px;border-radius:50%;background:#f0c96a;box-shadow:0 0 0 0 rgba(240,201,106,.6);animation:ping 2.2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(240,201,106,0)}100%{box-shadow:0 0 0 0 rgba(240,201,106,0)}}
+.call-m{display:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center;flex:none;transition:transform .3s var(--ease),background .3s}
+.call-m svg{width:18px;height:18px}
+.call-m:hover{background:var(--red-2);transform:scale(1.06)}
+@media (max-width:980px){.call-m{display:inline-flex}.burger{margin-left:0}.langs{margin-left:auto}}
+.book{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,6,6,.72);backdrop-filter:blur(6px)}
+.book.open{display:flex;animation:fade .3s var(--ease)}
+.book-card{position:relative;width:min(460px,100%);padding:34px 30px 30px;border-radius:20px;background:var(--slate);border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.6);animation:zoomIn .45s var(--ease)}
+.book-card .icon-btn{position:absolute;top:14px;right:14px}
+.book-card h3{font-size:clamp(26px,4vw,34px);margin:12px 0 10px}
+.book-text{color:var(--muted);font-size:15px}
+.book-num{font:600 clamp(28px,5vw,36px)/1.2 var(--serif);margin:18px 0 22px;letter-spacing:.02em;user-select:all}
+.book-acts{display:flex;flex-direction:column;gap:10px}
+.book-acts .btn{justify-content:center;width:100%}
+.book-acts .btn[hidden]{display:none}
+#bookCopy.ok{border-color:#6fbf73;color:#9fe0a2}
+.chime-hint.ringing i{border-radius:2px;background:var(--red-2);animation:none}
+.chime-hint u{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);color:#fff}
+.chime-hint .sep{opacity:.5}
 .chime-hint b{font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
 .hero h1{font-style:italic;font-weight:500;font-size:clamp(24px,3.2vw,40px);margin-top:22px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .hero p{color:#e6e0d6;margin-top:12px;max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.6)}
@@ -185,7 +203,15 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .icon-btn:hover{background:var(--text);color:var(--ink);transform:rotate(90deg)}
 .icon-btn.back:hover{transform:translateX(-3px)}
 .icon-btn svg{width:18px;height:18px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth;padding:2px}
+.bar-back{display:inline-flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--text);color:var(--ink);font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;animation:backIn .45s var(--ease);transition:transform .3s var(--ease),background .3s}
+.bar-back[hidden]{display:none}
+.bar-back svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.bar-back:hover{background:#fff}
+.bar-back:hover svg{transform:translateX(-3px)}
+@keyframes backIn{from{opacity:0;transform:translateX(-14px) scale(.9)}to{opacity:1;transform:none}}
+@media (max-width:560px){.bar-back span{display:none}.bar-back{width:44px;padding:0;justify-content:center}}
+.chips.away{visibility:hidden;opacity:0;pointer-events:none}
+.chips{transition:opacity .35s var(--ease);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth;padding:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{display:flex;align-items:center;gap:8px;flex:none;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid var(--line);font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:.35s var(--ease)}
 .chip img{width:24px;height:24px}
@@ -224,7 +250,31 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .crumb button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--paper-line);letter-spacing:.2em;text-transform:uppercase;color:var(--paper-ink);transition:.3s var(--ease)}
 .crumb button:hover{background:var(--paper-ink);color:var(--paper);transform:translateX(-3px)}
 .crumb svg{width:14px;height:14px}
-.view{animation:viewIn .55s var(--ease)}
+.subs .card{overflow:hidden}
+.subs .card .bgph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.34;transform:scale(1.02);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.subs .card::after{z-index:-1}
+.subs .card:hover .bgph,.subs .card:focus-visible .bgph{opacity:.55;transform:scale(1.08)}
+.subs .card.out{opacity:0!important;transform:scale(.92)!important;transition:opacity .22s ease,transform .3s var(--ease)!important;animation:none}
+.subs .card.picked{transform:translateY(-4px) scale(1.03);border-color:rgba(224,68,63,.7);transition:transform .25s var(--ease)}
+.fly{position:fixed;z-index:110;overflow:hidden;border-radius:14px;pointer-events:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.fly.go{transition:top .76s cubic-bezier(.7,0,.2,1),left .76s cubic-bezier(.7,0,.2,1),width .76s cubic-bezier(.7,0,.2,1),height .76s cubic-bezier(.7,0,.2,1),border-radius .76s cubic-bezier(.7,0,.2,1);border-radius:0}
+.fly>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fly i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.55));transition:opacity .76s}
+.fly.go i{opacity:.4}
+.fly b{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .35s}
+.fly b img{width:56px;height:56px}
+.fly.go b{opacity:0}
+.fly.done{opacity:0;transition:opacity .25s}
+.cover.morph img{transform:none}
+.cover.hold img,.cover.hold .ttl{opacity:0;transition:none}
+.sheet-body{transition:background-color .55s var(--ease),color .55s}
+.view .crumb{animation:fade .6s var(--ease) both}
+.cover.morph~.crumb{animation-delay:.5s}
+.cover.morph .ttl{transition-delay:.55s}
+.list.late .stag{animation-name:riseLate}
+@keyframes riseLate{0%,40%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+.list.late .stag{animation-duration:1.15s}
+.view{animation:viewIn .7s var(--ease)}
 @keyframes viewIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 .view.back{animation-name:viewBack}
 @keyframes viewBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
@@ -346,7 +396,8 @@ body.lock{overflow:hidden}
       <button type="button" data-lang="ru" aria-pressed="false">RU</button>
       <button type="button" data-lang="me" aria-pressed="false">ME</button>
     </div>
-    <a class="btn btn-red call" href="tel:+38267371446"><svg><use href="#i-phone"/></svg><span data-i18n="reserve">Reserve</span></a>
+    <button class="btn btn-red call" type="button" data-book><svg><use href="#i-phone"/></svg><span data-i18n="reserve">Reserve</span></button>
+    <button class="call-m" type="button" data-book aria-label="Reserve"><svg><use href="#i-phone"/></svg></button>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><b class="sr" data-i18n="openNav">Open navigation</b></button>
   </div>
 </header>
@@ -395,7 +446,7 @@ body.lock{overflow:hidden}
       <p class="rise" data-i18n="hero.sub">Mediterranean restaurant & pizzeria right on the Seljanovo promenade in Tivat — two terraces facing the Bay of Kotor.</p>
       <div class="ctas rise">
         <a class="btn btn-red" href="#menu"><svg><use href="#i-menu"/></svg><span data-i18n="hero.menu">Open the menu</span></a>
-        <a class="btn btn-ghost" href="tel:+38267371446"><svg><use href="#i-phone"/></svg><span>+382 67 371 446</span></a>
+        <button class="btn btn-ghost" type="button" data-book><svg><use href="#i-phone"/></svg><span>+382 67 371 446</span></button>
       </div>
     </div>
     <div class="facts">
@@ -481,7 +532,7 @@ body.lock{overflow:hidden}
           <li><svg><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:bigben@t-com.me">bigben@t-com.me</a></div></li>
         </ul>
         <div class="ctas">
-          <a class="btn btn-red" href="tel:+38267371446"><svg><use href="#i-phone"/></svg><span data-i18n="contact.call">Call to book</span></a>
+          <button class="btn btn-red" type="button" data-book><svg><use href="#i-phone"/></svg><span data-i18n="contact.call">Call to book</span></button>
           <a class="btn btn-ghost" href="https://www.instagram.com/bigben_tivat/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
         </div>
       </div>
@@ -516,10 +567,28 @@ body.lock{overflow:hidden}
   <div class="scrim" data-close></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-bar">
+      <button class="bar-back" type="button" id="barBack" hidden><svg><use href="#i-left"/></svg><span id="barBackText">Drinks</span></button>
       <div class="chips" id="chips" role="tablist" aria-label="Menu sections"></div>
       <button class="icon-btn" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+
+<!-- booking -->
+<div class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <div class="book-card">
+    <button class="icon-btn" type="button" id="bookClose" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <p class="label">Big Ben · Tivat</p>
+    <h3 id="bookTitle">Book a table</h3>
+    <p class="book-text" id="bookText"></p>
+    <p class="book-num" id="bookNum">+382 67 371 446</p>
+    <div class="book-acts">
+      <a class="btn btn-red" id="bookCall" href="tel:+38267371446"><svg><use href="#i-phone"/></svg><span>Call</span></a>
+      <button class="btn btn-ghost" type="button" id="bookCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy number</span></button>
+      <a class="btn btn-ghost" id="bookIg" href="https://ig.me/m/bigben_tivat" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Message on Instagram</span></a>
+    </div>
   </div>
 </div>
 
