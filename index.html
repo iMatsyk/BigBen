@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Ben — Restaurant Bar · Tivat</title>
 <meta name="description" content="Big Ben restaurant & pizzeria on the Seljanovo promenade in Tivat, Montenegro. Since 1991. Open daily 07:00–01:00.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#121211">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Big Ben — Restaurant Bar · Tivat">
+<meta property="og:description" content="Restaurant & pizzeria on the Seljanovo promenade in Tivat, since 1991. Open daily 07:00–01:00.">
+<meta property="og:image" content="https://imatsyk.github.io/BigBen/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -72,7 +80,7 @@ h2{font-size:clamp(34px,5vw,58px)}
   .hdr .brand{opacity:1;transform:none;pointer-events:auto}
   .hdr:not(.solid){background:linear-gradient(rgba(10,10,10,.55),transparent)}
 }
-@media (max-width:420px){.hdr .wrap{gap:12px}.hdr .brand img{height:34px}.langs button{padding:7px 8px}}
+@media (max-width:420px){.langs button{min-height:34px}.hdr .wrap{gap:12px}.hdr .brand img{height:34px}.langs button{padding:7px 8px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate}
@@ -80,8 +88,8 @@ h2{font-size:clamp(34px,5vw,58px)}
 .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.08);animation:heroZoom 14s var(--ease) forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% 42%,rgba(8,8,8,.62),rgba(8,8,8,.25) 75%),radial-gradient(ellipse at 50% 45%,transparent,rgba(10,10,10,.5) 75%),linear-gradient(180deg,rgba(10,10,10,.35) 0%,transparent 30%,rgba(18,18,17,.2) 65%,var(--ink) 100%)}
-.hero-in{padding:104px var(--pad) 130px;display:flex;flex-direction:column;align-items:center}
-.wm{width:min(960px,92vw);display:flex;flex-direction:column;align-items:center}
+.hero-in{width:100%;padding:104px var(--pad) 130px;display:flex;flex-direction:column;align-items:center}
+.wm{width:min(960px,100%);display:flex;flex-direction:column;align-items:center}
 .hero .wm-cap{margin:0;font:500 clamp(10px,1.45vw,17px)/1 var(--sans);letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;color:#ff5f57;text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.75)}
 .wm-svg{display:block;width:100%;height:auto;margin:clamp(8px,1.4vw,18px) 0;overflow:visible;filter:drop-shadow(0 8px 34px rgba(0,0,0,.5))}
 .tower{cursor:pointer;outline:none}
@@ -117,6 +125,7 @@ h2{font-size:clamp(34px,5vw,58px)}
 .chime-hint.ringing i{border-radius:2px;background:var(--red-2);animation:none}
 .chime-hint u{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);color:#fff}
 .chime-hint .sep{opacity:.5}
+@media (max-width:420px){.chime-hint{font-size:12px;letter-spacing:.02em;padding:8px 12px;text-wrap:balance;text-align:left}}
 .chime-hint b{font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
 .hero h1{font-style:italic;font-weight:500;font-size:clamp(24px,3.2vw,40px);margin-top:22px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .hero p{color:#e6e0d6;margin-top:12px;max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.6)}
@@ -337,7 +346,7 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .mapcard .pin{position:absolute;left:24px;right:24px;bottom:24px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mapcard .pin b{font:600 24px/1.2 var(--serif)}
 .mapcard .pin span{display:block;color:#d8d1c5;font-size:15px;margin-top:4px}
-.mapcard .go{width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none;transition:transform .4s var(--ease)}
+.mapcard .pin .go{margin-top:0;width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none;transition:transform .4s var(--ease)}
 .mapcard:hover .go{transform:rotate(-45deg)}
 .mapcard .go svg{width:20px;height:20px}
 @media (max-width:900px){.contact .wrap{grid-template-columns:1fr}.mapcard{min-height:320px}}
@@ -391,13 +400,13 @@ body.lock{overflow:hidden}
       <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <div class="langs" role="group" aria-label="Language">
+    <div class="langs" role="group" aria-label="Language" data-i18n-aria="aria.lang">
+      <button type="button" data-lang="me" aria-pressed="false">ME</button>
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="ru" aria-pressed="false">RU</button>
-      <button type="button" data-lang="me" aria-pressed="false">ME</button>
     </div>
     <button class="btn btn-red call" type="button" data-book><svg><use href="#i-phone"/></svg><span data-i18n="reserve">Reserve</span></button>
-    <button class="call-m" type="button" data-book aria-label="Reserve"><svg><use href="#i-phone"/></svg></button>
+    <button class="call-m" type="button" data-book aria-label="Reserve" data-i18n-aria="reserve"><svg><use href="#i-phone"/></svg></button>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><b class="sr" data-i18n="openNav">Open navigation</b></button>
   </div>
 </header>
@@ -529,7 +538,7 @@ body.lock{overflow:hidden}
           <li><svg><use href="#i-phone"/></svg><div><small data-i18n="contact.res">Reservations</small><a href="tel:+38267371446">+382 67 371 446</a></div></li>
           <li><svg><use href="#i-pin"/></svg><div><small data-i18n="contact.addr">Address</small>Šetalište Seljanovo 21, Tivat 85320, <span data-i18n="mne">Montenegro</span></div></li>
           <li><svg><use href="#i-clock"/></svg><div><small data-i18n="contact.hours">Opening hours</small><span data-i18n="contact.daily">Every day 07:00 – 01:00</span><br><span style="color:var(--muted)" data-i18n="contact.bf">Breakfast until 12:00</span></div></li>
-          <li><svg><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:bigben@t-com.me">bigben@t-com.me</a></div></li>
+          <li><svg><use href="#i-mail"/></svg><div><small data-i18n="contact.email">Email</small><a href="mailto:bigben@t-com.me">bigben@t-com.me</a></div></li>
         </ul>
         <div class="ctas">
           <button class="btn btn-red" type="button" data-book><svg><use href="#i-phone"/></svg><span data-i18n="contact.call">Call to book</span></button>
@@ -569,7 +578,7 @@ body.lock{overflow:hidden}
     <div class="sheet-bar">
       <button class="bar-back" type="button" id="barBack" hidden><svg><use href="#i-left"/></svg><span id="barBackText">Drinks</span></button>
       <div class="chips" id="chips" role="tablist" aria-label="Menu sections"></div>
-      <button class="icon-btn" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      <button class="icon-btn" type="button" data-close aria-label="Close" data-i18n-aria="book.close"><svg><use href="#i-x"/></svg></button>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
   </div>
@@ -595,9 +604,9 @@ body.lock{overflow:hidden}
 <!-- lightbox -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
   <img id="lbImg" alt="">
-  <button class="icon-btn x" type="button" aria-label="Close"><svg><use href="#i-x"/></svg></button>
-  <button class="icon-btn pv" type="button" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
-  <button class="icon-btn nx" type="button" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+  <button class="icon-btn x" type="button" aria-label="Close" data-i18n-aria="book.close"><svg><use href="#i-x"/></svg></button>
+  <button class="icon-btn pv" type="button" aria-label="Previous" data-i18n-aria="aria.prev"><svg><use href="#i-left"/></svg></button>
+  <button class="icon-btn nx" type="button" aria-label="Next" data-i18n-aria="aria.next"><svg><use href="#i-right"/></svg></button>
 </div>
 
 <!-- story viewer -->
@@ -605,9 +614,9 @@ body.lock{overflow:hidden}
   <div class="sv-box">
     <div class="sv-bars" id="svBars"></div>
     <div class="sv-top"><img src="img/logo.png" alt="" style="background:#111;object-fit:contain"><span id="svTitle"></span>
-      <button class="icon-btn" type="button" id="svClose" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+      <button class="icon-btn" type="button" id="svClose" aria-label="Close" data-i18n-aria="book.close"><svg><use href="#i-x"/></svg></button></div>
     <img id="svImg" alt="">
-    <div class="sv-nav"><button type="button" id="svPrev" aria-label="Previous"></button><button type="button" id="svNext" aria-label="Next"></button></div>
+    <div class="sv-nav"><button type="button" id="svPrev" aria-label="Previous" data-i18n-aria="aria.prev"></button><button type="button" id="svNext" aria-label="Next" data-i18n-aria="aria.next"></button></div>
   </div>
 </div>
 

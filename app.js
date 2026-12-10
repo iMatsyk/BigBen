@@ -6,10 +6,11 @@ var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- i18n ---------- */
 var T = {
  en:{
+  'hero.title':'Come hungry, leave happy!',
+  'aria.lang':'Language','aria.prev':'Previous','aria.next':'Next','contact.email':'Email',
   'chime.cancel':'Stop','book.title':'Book a table','book.text':'Reservations by phone, every day from 07:00 to 01:00.','book.call':'Call','book.copy':'Copy number','book.copied':'Number copied','book.ig':'Message on Instagram','book.close':'Close',
   'chime.hint':'Tap the clock — Big Ben strikes the hour','chime.strike':'Strike {n} of {t}','chime.label':'Big Ben clock showing Tivat time {time}. Press to hear it strike the hour',
   skip:'Skip to menu','nav.about':'About','nav.menu':'Menu','nav.gallery':'Gallery','nav.contact':'Contact',reserve:'Reserve',openNav:'Open navigation',
-  'hero.title':'Come hungry, leave happy!',
   'hero.sub':'Mediterranean restaurant & pizzeria right on the Seljanovo promenade in Tivat — two terraces facing the Bay of Kotor.',
   'hero.menu':'Open the menu','facts.hours':'Open daily, 07:00–01:00','facts.sea':'Two terraces by the sea',
   'about.kicker':'Since 1991 · Seljanovo, Tivat','about.title':'A memory of one city, 2,300 km away',
@@ -21,14 +22,15 @@ var T = {
   'menu.note':'Prices in euro (€).','menu.items':'items','menu.back':'All drinks','menu.sections':'sections',
   'stories.title':'Highlights','gal.kicker':'Atmosphere','gal.title':'Gallery',
   'contact.kicker':'Visit us','contact.title':'Book a table by the sea','contact.res':'Reservations','contact.addr':'Address',mne:'Montenegro',
-  'contact.hours':'Opening hours','contact.daily':'Daily, 07:00–01:00','contact.bf':'Breakfast until 12:00','contact.call':'Call to book','contact.route':'Get directions',
+  'contact.hours':'Opening hours','contact.daily':'Daily, 07:00–01:00','contact.bf':'Breakfast until 12:00','contact.call':'Book a table','contact.route':'Get directions',
   'rev.text':'<b>3,200+ guest reviews</b> on Google Maps','rev.read':'Read reviews',foot:'Restaurant, bar & pizzeria since 1991'
  },
  ru:{
+  'hero.title':'Приходите голодными — уходите счастливыми!',
+  'aria.lang':'Язык','aria.prev':'Назад','aria.next':'Вперёд','contact.email':'Эл. почта',
   'chime.cancel':'Отменить','book.title':'Забронировать столик','book.text':'Бронирование по телефону, каждый день с 07:00 до 01:00.','book.call':'Позвонить','book.copy':'Скопировать номер','book.copied':'Номер скопирован','book.ig':'Написать в Instagram','book.close':'Закрыть',
   'chime.hint':'Нажмите на часы — Биг-Бен пробьёт час','chime.strike':'Удар {n} из {t}','chime.label':'Часы Биг-Бена показывают время в Тивате, {time}. Нажмите, чтобы услышать бой',
   skip:'Перейти к меню','nav.about':'О нас','nav.menu':'Меню','nav.gallery':'Галерея','nav.contact':'Контакты',reserve:'Бронь',openNav:'Открыть навигацию',
-  'hero.title':'Приходите голодными — уходите счастливыми!',
   'hero.sub':'Средиземноморский ресторан и пиццерия прямо на набережной Сельяново в Тивате — две террасы с видом на Боко-Которский залив.',
   'hero.menu':'Открыть меню','facts.hours':'Каждый день с 07:00 до 01:00','facts.sea':'Две террасы у моря',
   'about.kicker':'С 1991 года · Сельяново, Тиват','about.title':'Память об одном городе за 2300 км отсюда',
@@ -40,14 +42,15 @@ var T = {
   'menu.note':'Цены в евро (€).','menu.items':'позиций','menu.back':'Все напитки','menu.sections':'разделов',
   'stories.title':'Актуальное','gal.kicker':'Атмосфера','gal.title':'Галерея',
   'contact.kicker':'Ждём вас в гости','contact.title':'Забронируйте столик у моря','contact.res':'Бронирование','contact.addr':'Адрес',mne:'Черногория',
-  'contact.hours':'Часы работы','contact.daily':'Каждый день с 07:00 до 01:00','contact.bf':'Завтраки до 12:00','contact.call':'Позвонить','contact.route':'Проложить маршрут',
+  'contact.hours':'Часы работы','contact.daily':'Каждый день с 07:00 до 01:00','contact.bf':'Завтраки до 12:00','contact.call':'Забронировать','contact.route':'Проложить маршрут',
   'rev.text':'<b>Более 3200 отзывов гостей</b> в Google Картах','rev.read':'Читать отзывы',foot:'Ресторан, бар и пиццерия с 1991 года'
  },
  me:{
+  'hero.title':'Dođite gladni, idite srećni!',
+  'aria.lang':'Jezik','aria.prev':'Prethodna','aria.next':'Sljedeća','contact.email':'E-pošta',
   'chime.cancel':'Prekini','book.title':'Rezervišite sto','book.text':'Rezervacije telefonom, svaki dan od 07:00 do 01:00.','book.call':'Pozovite','book.copy':'Kopirajte broj','book.copied':'Broj je kopiran','book.ig':'Pišite nam na Instagramu','book.close':'Zatvori',
   'chime.hint':'Dodirnite sat — Big Ben otkucava puni sat','chime.strike':'Udarac {n} od {t}','chime.label':'Sat Big Bena pokazuje vrijeme u Tivtu, {time}. Pritisnite da čujete otkucaje',
   skip:'Preskoči na meni','nav.about':'O nama','nav.menu':'Meni','nav.gallery':'Galerija','nav.contact':'Kontakt',reserve:'Rezervacija',openNav:'Otvori navigaciju',
-  'hero.title':'Dođite gladni, idite srećni!',
   'hero.sub':'Mediteranski restoran i picerija na samom šetalištu Seljanovo u Tivtu — dvije terase s pogledom na Bokokotorski zaliv.',
   'hero.menu':'Otvori meni','facts.hours':'Svaki dan od 07:00 do 01:00','facts.sea':'Dvije terase uz more',
   'about.kicker':'Od 1991. · Seljanovo, Tivat','about.title':'Sjećanje na jedan grad, 2300 km daleko',
@@ -59,12 +62,17 @@ var T = {
   'menu.note':'Cijene su u eurima (€).','menu.items':'stavki','menu.back':'Sva pića','menu.sections':'kategorija',
   'stories.title':'Izdvojeno','gal.kicker':'Atmosfera','gal.title':'Galerija',
   'contact.kicker':'Posjetite nas','contact.title':'Rezervišite sto uz more','contact.res':'Rezervacije','contact.addr':'Adresa',mne:'Crna Gora',
-  'contact.hours':'Radno vrijeme','contact.daily':'Svaki dan od 07:00 do 01:00','contact.bf':'Doručak do 12:00','contact.call':'Pozovite','contact.route':'Kako do nas',
+  'contact.hours':'Radno vrijeme','contact.daily':'Svaki dan od 07:00 do 01:00','contact.bf':'Doručak do 12:00','contact.call':'Rezervišite','contact.route':'Kako do nas',
   'rev.text':'<b>Više od 3200 recenzija gostiju</b> na Google Mapama','rev.read':'Pročitajte recenzije',foot:'Restoran, bar i picerija od 1991.'
  }
 };
-var lang = 'en';
-try { var saved = localStorage.getItem('bb-lang'); if (saved && T[saved]) lang = saved; } catch(e){}
+var lang = (function(){
+  try { var saved = localStorage.getItem('bb-lang'); if (saved && T[saved]) return saved; } catch(e){}
+  var nl = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+  if (/^ru/.test(nl)) return 'ru';
+  if (/^(sr|hr|bs|me|sh|cnr)/.test(nl)) return 'me';
+  return 'en';
+})();
 function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || k; }
 function L(v){ return (v == null) ? '' : (typeof v === 'string' ? v : (v[lang] || v.en || '')); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -74,12 +82,14 @@ function applyLang(){
   document.documentElement.lang = lang === 'me' ? 'sr-Latn-ME' : lang;
   document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-html]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
   if (typeof hintText !== 'undefined' && hintText && !ringing) hintText.textContent = t('chime.hint');
   if (typeof bookDlg !== 'undefined' && bookDlg && bookDlg.classList.contains('open')) fillBook();
   if (typeof tower !== 'undefined' && tower){ lastMin = null; setClock(false); }
   renderCards();
   renderStories();
+  if (typeof gal !== 'undefined' && gal && gal.children.length) gal.querySelectorAll('button').forEach(function(b,i){ var a = L(GAL[i][1]); b.setAttribute('aria-label', a); b.firstChild.alt = a; });
   if (state.open) renderSheet(state.cat, state.sub, 'none');
 }
 document.querySelectorAll('.langs button').forEach(function(b){
@@ -318,15 +328,27 @@ document.addEventListener('keydown', function(e){
 
 /* ---------- gallery ---------- */
 var GAL = [
-  ['hero','Sunset over the Bay of Tivat'],['facade','Big Ben on the Seljanovo promenade'],['octopus','Grilled octopus'],['view','The bay from the upper terrace'],
-  ['carbonara','Pasta'],['terrace','Terrace at sunset'],['shrimps','Grilled prawns'],['table-view','Lunch with a sea view'],
-  ['team','The Big Ben team'],['burger','Burger and fries'],['xmas','Big Ben winter kiosk'],['fish-calamari','Fish and calamari'],
-  ['waitress','Service with a smile'],['pizza-quattro','Pizza'],['catering','Catering'],['facade-wide','Big Ben from the street']
+  ['hero',{en:'Sunset over the Bay of Tivat',ru:'Закат над Тиватским заливом',me:'Zalazak sunca nad Tivatskim zalivom'}],
+  ['facade',{en:'Big Ben on the Seljanovo promenade',ru:'Big Ben на набережной Сельяново',me:'Big Ben na šetalištu Seljanovo'}],
+  ['octopus',{en:'Grilled octopus',ru:'Осьминог на гриле',me:'Hobotnica na žaru'}],
+  ['view',{en:'The bay from the upper terrace',ru:'Вид на залив с верхней террасы',me:'Pogled na zaliv sa gornje terase'}],
+  ['carbonara',{en:'Pasta',ru:'Паста',me:'Pasta'}],
+  ['terrace',{en:'Terrace at sunset',ru:'Терраса на закате',me:'Terasa u suton'}],
+  ['shrimps',{en:'Grilled prawns',ru:'Креветки на гриле',me:'Gambori na žaru'}],
+  ['table-view',{en:'Lunch with a sea view',ru:'Обед с видом на море',me:'Ručak s pogledom na more'}],
+  ['team',{en:'The Big Ben team',ru:'Команда Big Ben',me:'Tim Big Bena'}],
+  ['burger',{en:'Burger and fries',ru:'Бургер с картофелем фри',me:'Burger sa pomfritom'}],
+  ['xmas',{en:'Big Ben winter kiosk',ru:'Зимний домик Big Ben',me:'Zimska kućica Big Bena'}],
+  ['fish-calamari',{en:'Fish and calamari',ru:'Рыба и кальмары',me:'Riba i lignje'}],
+  ['waitress',{en:'Service with a smile',ru:'Обслуживание с улыбкой',me:'Usluga sa osmijehom'}],
+  ['pizza-quattro',{en:'Pizza',ru:'Пицца',me:'Pica'}],
+  ['catering',{en:'Catering',ru:'Кейтеринг',me:'Ketering'}],
+  ['facade-wide',{en:'Big Ben from the street',ru:'Big Ben с улицы',me:'Big Ben sa ulice'}]
 ];
 var gal = document.getElementById('gal');
-gal.innerHTML = GAL.map(function(g,i){ return '<button type="button" class="reveal" data-i="'+i+'" aria-label="'+esc(g[1])+'"><img src="img/'+g[0]+'.webp" alt="'+esc(g[1])+'" loading="lazy"></button>'; }).join('');
+gal.innerHTML = GAL.map(function(g,i){ return '<button type="button" class="reveal" data-i="'+i+'" aria-label="'+esc(L(g[1]))+'"><img src="img/'+g[0]+'.webp" alt="'+esc(L(g[1]))+'" loading="lazy"></button>'; }).join('');
 var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbI = 0, lbFocus = null;
-function showLb(i){ lbI = (i + GAL.length) % GAL.length; lbImg.src = 'img/' + GAL[lbI][0] + '.webp'; lbImg.alt = GAL[lbI][1]; lbImg.style.animation = 'none'; lbImg.offsetHeight; lbImg.style.animation = ''; }
+function showLb(i){ lbI = (i + GAL.length) % GAL.length; lbImg.src = 'img/' + GAL[lbI][0] + '.webp'; lbImg.alt = L(GAL[lbI][1]); lbImg.style.animation = 'none'; lbImg.offsetHeight; lbImg.style.animation = ''; }
 function stepLb(d){ showLb(lbI + d); }
 function closeLb(){ lb.classList.remove('open'); document.body.classList.remove('lock'); if (lbFocus) lbFocus.focus(); }
 gal.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; lbFocus = b; showLb(+b.dataset.i); lb.classList.add('open'); document.body.classList.add('lock'); lb.querySelector('.x').focus(); });
